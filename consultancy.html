@@ -370,6 +370,26 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Link out to the full two-page service description */
+    .copy__more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: var(--space-3);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 160ms var(--ease);
+    }
+    .copy__more:hover { border-bottom-color: var(--color-accent); }
+    .copy__more:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
     /* ── CTA ─────────────────────────────────────────────────────── */
     .consulting__cta {
       margin-top: var(--space-5);
@@ -503,20 +523,20 @@
                  aria-labelledby="tab-senior"
                  aria-hidden="false">
 
-              <figure class="gallery" data-count="18">
+              <figure class="gallery" data-count="17">
                 <div class="gallery__hero">
                   <img id="hero-senior"
-                       src="consultancy/images/senior-living-CSH%20Highland%20Park_04-800w.webp"
-                       alt="Modern senior living community lit at dusk"
+                       src="consultancy/images/senior-living-63022_SunriseofMonterey_Monterey_CA_Exterior2-800w.webp"
+                       alt="Single-story senior living community with a craftsman-style entry"
                        width="800" height="600" decoding="async" loading="lazy" />
                 </div>
                 <ul class="gallery__thumbs" role="list" aria-label="More images">
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="true"
-                            aria-label="Show image 1: modern community at dusk"
-                            data-src="consultancy/images/senior-living-CSH%20Highland%20Park_04-800w.webp"
-                            data-alt="Modern senior living community lit at dusk">
-                      <img src="consultancy/images/senior-living-CSH%20Highland%20Park_04-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                            aria-label="Show image 1: single-story craftsman community"
+                            data-src="consultancy/images/senior-living-63022_SunriseofMonterey_Monterey_CA_Exterior2-800w.webp"
+                            data-alt="Single-story senior living community with a craftsman-style entry">
+                      <img src="consultancy/images/senior-living-63022_SunriseofMonterey_Monterey_CA_Exterior2-160w.webp" alt="" width="160" height="120" loading="lazy" />
                     </button>
                   </li>
                   <li>
@@ -553,18 +573,10 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 6: single-story craftsman community"
-                            data-src="consultancy/images/senior-living-63022_SunriseofMonterey_Monterey_CA_Exterior2-800w.webp"
-                            data-alt="Single-story senior living community with a craftsman-style entry">
-                      <img src="consultancy/images/senior-living-63022_SunriseofMonterey_Monterey_CA_Exterior2-160w.webp" alt="" width="160" height="120" loading="lazy" />
-                    </button>
-                  </li>
-                  <li>
-                    <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 7: resident lounge"
-                            data-src="consultancy/images/senior-living-WestAlex_12-800w.webp"
-                            data-alt="Resident lounge in a senior living community">
-                      <img src="consultancy/images/senior-living-WestAlex_12-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                            aria-label="Show image 7: ornate urban brick building"
+                            data-src="consultancy/images/senior-living-urban-brick-ornate-800w.webp"
+                            data-alt="Ornate brick senior living building in an urban setting">
+                      <img src="consultancy/images/senior-living-urban-brick-ornate-160w.webp" alt="" width="160" height="120" loading="lazy" />
                     </button>
                   </li>
                   <li>
@@ -609,14 +621,6 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 13: modern multi-story community"
-                            data-src="consultancy/images/senior-living-Maplewood_40-800w.webp"
-                            data-alt="Modern multi-story senior living community">
-                      <img src="consultancy/images/senior-living-Maplewood_40-160w.webp" alt="" width="160" height="120" loading="lazy" />
-                    </button>
-                  </li>
-                  <li>
-                    <button class="gallery__thumb" type="button" aria-current="false"
                             aria-label="Show image 14: aerial view of a campus"
                             data-src="consultancy/images/senior-living-Sunrise%20Monterey%20Aerials%20102608%20013crop-800w.webp"
                             data-alt="Aerial view of a single-story senior living campus">
@@ -649,10 +653,18 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 18: ornate urban brick building"
-                            data-src="consultancy/images/senior-living-urban-brick-ornate-800w.webp"
-                            data-alt="Ornate brick senior living building in an urban setting">
-                      <img src="consultancy/images/senior-living-urban-brick-ornate-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                            aria-label="Show image 18: resident lounge"
+                            data-src="consultancy/images/senior-living-WestAlex_12-800w.webp"
+                            data-alt="Resident lounge in a senior living community">
+                      <img src="consultancy/images/senior-living-WestAlex_12-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                    </button>
+                  </li>
+                  <li>
+                    <button class="gallery__thumb" type="button" aria-current="false"
+                            aria-label="Show image 19: modern community at dusk"
+                            data-src="consultancy/images/senior-living-CSH%20Highland%20Park_04-800w.webp"
+                            data-alt="Modern senior living community lit at dusk">
+                      <img src="consultancy/images/senior-living-CSH%20Highland%20Park_04-160w.webp" alt="" width="160" height="120" loading="lazy" />
                     </button>
                   </li>
                 </ul>
@@ -671,6 +683,7 @@
                   <li>Align construction type with your cost strategy</li>
                   <li>Build licensing requirements in from the start</li>
                   <li>Coordinate accessibility across the multiple standards that apply</li>
+                  <li>Align with the current FGI (Facilities Guidelines Institute) Residential Health Facilities guidelines</li>
                   <li>Keep the design ready for long-term operations and aging in place</li>
                 </ul>
                 <div class="copy__outcome">
@@ -678,6 +691,7 @@
                   Less redesign, tighter cost control, and the flexibility to
                   adapt as the project evolves.
                 </div>
+                <a class="copy__more" href="consultancy-detail.html#senior">Read the full Senior Living overview →</a>
               </div>
             </div>
 
@@ -691,22 +705,14 @@
               <figure class="gallery" data-count="7">
                 <div class="gallery__hero">
                   <img id="hero-multi"
-                       src="consultancy/images/multifamily-Lincoln%20park%20Front-800w.webp"
-                       alt="Red-brick multi-family building with a rounded corner and ground-floor retail"
+                       src="consultancy/images/multifamily-Flat%20Irons%20(2)-800w.webp"
+                       alt="Landscaped courtyard at the center of a multi-family community"
                        width="800" height="600" decoding="async" loading="lazy" />
                 </div>
                 <ul class="gallery__thumbs" role="list" aria-label="More images">
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="true"
-                            aria-label="Show image 1: red-brick corner building"
-                            data-src="consultancy/images/multifamily-Lincoln%20park%20Front-800w.webp"
-                            data-alt="Red-brick multi-family building with a rounded corner and ground-floor retail">
-                      <img src="consultancy/images/multifamily-Lincoln%20park%20Front-160w.webp" alt="" width="160" height="120" loading="lazy" />
-                    </button>
-                  </li>
-                  <li>
-                    <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 2: landscaped courtyard"
+                            aria-label="Show image 1: landscaped courtyard"
                             data-src="consultancy/images/multifamily-Flat%20Irons%20(2)-800w.webp"
                             data-alt="Landscaped courtyard at the center of a multi-family community">
                       <img src="consultancy/images/multifamily-Flat%20Irons%20(2)-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -714,7 +720,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 3: balconies on a tree-lined street"
+                            aria-label="Show image 2: balconies on a tree-lined street"
                             data-src="consultancy/images/multifamily-MOSELEY-MELVILLE-RESHOOT-3FINAL-800w.webp"
                             data-alt="Contemporary multi-family building with tiered balconies on a tree-lined street">
                       <img src="consultancy/images/multifamily-MOSELEY-MELVILLE-RESHOOT-3FINAL-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -722,7 +728,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 4: glass balconies and courtyard"
+                            aria-label="Show image 3: glass balconies and courtyard"
                             data-src="consultancy/images/multifamily-MELVILLEHOUSE-15FINAL-800w.webp"
                             data-alt="Modern multi-family building with glass balconies and a courtyard sculpture">
                       <img src="consultancy/images/multifamily-MELVILLEHOUSE-15FINAL-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -730,7 +736,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 5: residences over a landscaped green"
+                            aria-label="Show image 4: residences over a landscaped green"
                             data-src="consultancy/images/multifamily-MELVILLEHOUSE-34FINAL-800w.webp"
                             data-alt="Multi-family residences overlooking a landscaped green with a pavilion">
                       <img src="consultancy/images/multifamily-MELVILLEHOUSE-34FINAL-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -738,7 +744,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 6: building among mature trees"
+                            aria-label="Show image 5: building among mature trees"
                             data-src="consultancy/images/multifamily-Hunter.%20Woods%20(4)-800w.webp"
                             data-alt="Multi-family residential building nestled among mature trees">
                       <img src="consultancy/images/multifamily-Hunter.%20Woods%20(4)-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -746,10 +752,18 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 7: brick mixed-use at dusk"
+                            aria-label="Show image 6: brick mixed-use at dusk"
                             data-src="consultancy/images/multifamily-THEARBORS-16FINAL%20(1)-800w.webp"
                             data-alt="Brick mixed-use multi-family building with ground-floor retail at dusk">
                       <img src="consultancy/images/multifamily-THEARBORS-16FINAL%20(1)-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                    </button>
+                  </li>
+                  <li>
+                    <button class="gallery__thumb" type="button" aria-current="false"
+                            aria-label="Show image 7: red-brick corner building"
+                            data-src="consultancy/images/multifamily-Lincoln%20park%20Front-800w.webp"
+                            data-alt="Red-brick multi-family building with a rounded corner and ground-floor retail">
+                      <img src="consultancy/images/multifamily-Lincoln%20park%20Front-160w.webp" alt="" width="160" height="120" loading="lazy" />
                     </button>
                   </li>
                 </ul>
@@ -767,6 +781,7 @@
                   <li>Optimize construction type, height, and allowable area during due diligence</li>
                   <li>Weigh podium and mixed-use strategies</li>
                   <li>Coordinate the accessibility requirements tied to your funding</li>
+                  <li>Plan for financing programs such as HUD 221(d)(4) and the Low-Income Housing Tax Credit (LIHTC)</li>
                   <li>Find opportunities to reduce firewalls and system costs</li>
                   <li>Keep code strategy aligned with your budget and schedule</li>
                 </ul>
@@ -774,6 +789,7 @@
                   <strong>The result</strong>
                   Better yield, fewer redesigns, and outcomes you can predict.
                 </div>
+                <a class="copy__more" href="consultancy-detail.html#multi">Read the full Multi-Family overview →</a>
               </div>
             </div>
 
@@ -864,6 +880,7 @@
                   Unlocked value, less risk, and fewer costly missteps early in
                   the process.
                 </div>
+                <a class="copy__more" href="consultancy-detail.html#reno">Read the full Renovation &amp; Conversions overview →</a>
               </div>
             </div>
 
@@ -874,17 +891,25 @@
                  aria-labelledby="tab-peer"
                  aria-hidden="true">
 
-              <figure class="gallery" data-count="5">
+              <figure class="gallery" data-count="7">
                 <div class="gallery__hero">
                   <img id="hero-peer"
-                       src="consultancy/images/multifamily-THEARBORS-16FINAL%20(1)-800w.webp"
-                       alt="Brick mixed-use building with ground-floor retail at dusk"
+                       src="consultancy/images/senior-living-Maplewood_40-800w.webp"
+                       alt="Modern multi-story senior living community"
                        width="800" height="600" decoding="async" loading="lazy" />
                 </div>
                 <ul class="gallery__thumbs" role="list" aria-label="More images">
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="true"
-                            aria-label="Show image 1: mixed-use building at dusk"
+                            aria-label="Show image 1: modern multi-story community"
+                            data-src="consultancy/images/senior-living-Maplewood_40-800w.webp"
+                            data-alt="Modern multi-story senior living community">
+                      <img src="consultancy/images/senior-living-Maplewood_40-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                    </button>
+                  </li>
+                  <li>
+                    <button class="gallery__thumb" type="button" aria-current="false"
+                            aria-label="Show image 2: mixed-use building at dusk"
                             data-src="consultancy/images/multifamily-THEARBORS-16FINAL%20(1)-800w.webp"
                             data-alt="Brick mixed-use building with ground-floor retail at dusk">
                       <img src="consultancy/images/multifamily-THEARBORS-16FINAL%20(1)-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -892,7 +917,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 2: suburban exterior"
+                            aria-label="Show image 3: suburban exterior"
                             data-src="consultancy/images/senior-living-campus-suburban-exterior-800w.webp"
                             data-alt="Suburban multi-story senior living building">
                       <img src="consultancy/images/senior-living-campus-suburban-exterior-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -900,7 +925,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 3: high-rise aerial rendering"
+                            aria-label="Show image 4: high-rise aerial rendering"
                             data-src="consultancy/images/senior-living-highrise-aerial-render-800w.webp"
                             data-alt="Aerial rendering of a senior living high-rise">
                       <img src="consultancy/images/senior-living-highrise-aerial-render-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -908,7 +933,7 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 4: ornate urban brick building"
+                            aria-label="Show image 5: ornate urban brick building"
                             data-src="consultancy/images/senior-living-urban-brick-ornate-800w.webp"
                             data-alt="Ornate brick senior living building in an urban setting">
                       <img src="consultancy/images/senior-living-urban-brick-ornate-160w.webp" alt="" width="160" height="120" loading="lazy" />
@@ -916,10 +941,18 @@
                   </li>
                   <li>
                     <button class="gallery__thumb" type="button" aria-current="false"
-                            aria-label="Show image 5: renovated dining room"
+                            aria-label="Show image 6: renovated dining room"
                             data-src="consultancy/images/renovations-hunter.woods.2-40-fused-800w.webp"
                             data-alt="Renovated dining room with an open servery">
                       <img src="consultancy/images/renovations-hunter.woods.2-40-fused-160w.webp" alt="" width="160" height="120" loading="lazy" />
+                    </button>
+                  </li>
+                  <li>
+                    <button class="gallery__thumb" type="button" aria-current="false"
+                            aria-label="Show image 7: architectural section drawing"
+                            data-src="consultancy/images/architectural-section-drawing-800w.webp"
+                            data-alt="Architectural building section drawing used in code and document review">
+                      <img src="consultancy/images/architectural-section-drawing-160w.webp" alt="" width="160" height="120" loading="lazy" />
                     </button>
                   </li>
                 </ul>
@@ -952,6 +985,7 @@
                   and an added layer of quality control before you submit or
                   build.
                 </div>
+                <a class="copy__more" href="consultancy-detail.html#peer">Read the full Peer Review overview →</a>
               </div>
             </div>
 

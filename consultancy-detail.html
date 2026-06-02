@@ -158,11 +158,20 @@
     /* ── SERVICE SECTION ─────────────────────────────────────────── */
     .service { margin-bottom: var(--space-6); scroll-margin-top: 5rem; }
     .service__head { max-width: 760px; margin-bottom: var(--space-4); }
-    .service__num {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1rem;
+    .service__mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       color: var(--color-accent);
+      font-size: 0.6rem;
+      line-height: 1;
+    }
+    .service__mark::before,
+    .service__mark::after {
+      content: "";
+      width: 1.5rem;
+      height: 1px;
+      background: var(--color-rule-2);
     }
     .service__title {
       font-family: var(--font-display);
@@ -394,7 +403,7 @@
     <!-- ── SENIOR LIVING ─────────────────────────────────────────── -->
     <section class="service" id="senior">
       <div class="service__head">
-        <span class="service__num">Service 01</span>
+        <span class="service__mark" aria-hidden="true">&#9670;</span>
         <h2 class="service__title">Senior Living: Aligning Code, Cost, and Care Delivery from Day One</h2>
         <p class="service__intro">
           High-level advisory for owners, developers, and operators — integrating
@@ -485,7 +494,7 @@
     <!-- ── MULTI-FAMILY ──────────────────────────────────────────── -->
     <section class="service" id="multi">
       <div class="service__head">
-        <span class="service__num">Service 02</span>
+        <span class="service__mark" aria-hidden="true">&#9670;</span>
         <h2 class="service__title">Multi-Family Code &amp; Development Strategy</h2>
         <p class="service__intro">
           Advisory services focused on building code strategy, accessibility, and
@@ -500,7 +509,7 @@
         <img src="consultancy/images/multifamily-Lincoln%20park%20Front-800w.webp"
              alt="Red-brick multi-family building with a rounded corner and ground-floor retail"
              width="800" height="450" decoding="async" loading="lazy">
-        <figcaption>Multi-family &amp; mixed-use — construction type, height and area, and podium strategy drive density, cost, and feasibility.</figcaption>
+        <figcaption>Multi-family &amp; mixed-use — construction type, height, area, and podium strategy drive density, cost, and feasibility.</figcaption>
       </figure>
 
       <div class="service__body">
@@ -529,7 +538,7 @@
           </ul>
         </div>
         <div class="block">
-          <p class="block__label">Podium, Mixed-Use &amp; Construction Type</p>
+          <p class="block__label">Podium, Mixed-Use, &amp; Construction Type</p>
           <ul class="checklist">
             <li>Type I podium with Type III or V construction above</li>
             <li>Integration of parking and retail uses</li>
@@ -560,8 +569,8 @@
     <!-- ── RENOVATION & CONVERSIONS ──────────────────────────────── -->
     <section class="service" id="reno">
       <div class="service__head">
-        <span class="service__num">Service 03</span>
-        <h2 class="service__title">Renovation, Repositioning &amp; Conversions</h2>
+        <span class="service__mark" aria-hidden="true">&#9670;</span>
+        <h2 class="service__title">Renovation, Repositioning, &amp; Conversions</h2>
         <p class="service__intro">
           Advisory focused on the renovation, repositioning, and conversion of
           existing buildings — aligning code strategy, accessibility, and development
@@ -631,7 +640,7 @@
     <!-- ── PEER REVIEW ───────────────────────────────────────────── -->
     <section class="service" id="peer">
       <div class="service__head">
-        <span class="service__num">Service 04</span>
+        <span class="service__mark" aria-hidden="true">&#9670;</span>
         <h2 class="service__title">Architectural Peer Review &amp; Code Analysis</h2>
         <p class="service__intro">
           Independent peer review and strategic code analysis of architectural permit

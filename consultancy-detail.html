@@ -140,9 +140,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-1);
-      margin-bottom: var(--space-4);
+      margin-bottom: var(--space-6);
       border-top: 1px solid var(--color-rule-2);
-      border-bottom: 1px solid var(--color-rule-2);
+      border-bottom: 1px solid var(--color-accent);
       padding: var(--space-2) 0;
     }
     .jump a {
@@ -156,17 +156,8 @@
     .jump a:hover { color: var(--color-ink); background: var(--color-bg-soft); }
 
     /* ── SERVICE SECTION ─────────────────────────────────────────── */
-    .service { margin-bottom: var(--space-4); scroll-margin-top: 5rem; }
+    .service { margin-bottom: var(--space-6); scroll-margin-top: 5rem; }
     .service__head { max-width: 760px; margin-bottom: var(--space-4); }
-    .service__mark {
-      display: block;
-      width: 2.5rem;
-      height: 2px;
-      background: var(--color-accent);
-      /* Sit the bar roughly midway between the divider above and the title:
-         spacing above comes from the section/jump margin, this sets below. */
-      margin-bottom: var(--space-4);
-    }
     .service__title {
       font-family: var(--font-display);
       font-weight: 300;
@@ -260,7 +251,7 @@
 
     .service__divider {
       border: none;
-      border-top: 1px solid var(--color-rule-2);
+      border-top: 1px solid var(--color-accent);
       margin: var(--space-6) 0 0;
     }
 
@@ -383,7 +374,6 @@
         requirements, accessibility standards, and the Facilities Guidelines
         Institute (FGI) to align design, operations, and licensing.
       </p>
-      <p class="intro__byline">Code · Accessibility · Senior Living · Multi-Family · Peer Review</p>
     </section>
 
     <nav class="jump" aria-label="Jump to a service">
@@ -397,7 +387,6 @@
     <!-- ── SENIOR LIVING ─────────────────────────────────────────── -->
     <section class="service" id="senior">
       <div class="service__head">
-        <span class="service__mark" aria-hidden="true"></span>
         <h2 class="service__title">Senior Living: Aligning Code, Cost, and Care Delivery from Day One</h2>
         <p class="service__intro">
           High-level advisory for owners, developers, and operators — integrating
@@ -488,7 +477,6 @@
     <!-- ── MULTI-FAMILY ──────────────────────────────────────────── -->
     <section class="service" id="multi">
       <div class="service__head">
-        <span class="service__mark" aria-hidden="true"></span>
         <h2 class="service__title">Multi-Family Code &amp; Development Strategy</h2>
         <p class="service__intro">
           Advisory services focused on building code strategy, accessibility, and
@@ -563,7 +551,6 @@
     <!-- ── RENOVATION & CONVERSIONS ──────────────────────────────── -->
     <section class="service" id="reno">
       <div class="service__head">
-        <span class="service__mark" aria-hidden="true"></span>
         <h2 class="service__title">Renovation, Repositioning, &amp; Conversions</h2>
         <p class="service__intro">
           Advisory focused on the renovation, repositioning, and conversion of
@@ -634,7 +621,6 @@
     <!-- ── PEER REVIEW ───────────────────────────────────────────── -->
     <section class="service" id="peer">
       <div class="service__head">
-        <span class="service__mark" aria-hidden="true"></span>
         <h2 class="service__title">Architectural Peer Review &amp; Code Analysis</h2>
         <p class="service__intro">
           Independent peer review and strategic code analysis of architectural permit

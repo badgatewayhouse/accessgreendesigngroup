@@ -66,17 +66,6 @@
       animation: fadeUp 0.8s ease forwards 0.4s;
     }
 
-    .projects-label {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 1.25rem;
-      font-weight: 400;
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards 0.5s;
-    }
-
     .card-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -133,6 +122,51 @@
       font-weight: 300;
     }
 
+    .affiliated {
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.95s;
+    }
+
+    .affiliated-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.75rem;
+      font-weight: 400;
+    }
+
+    .affiliated-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      text-decoration: none;
+    }
+
+    .affiliated-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .affiliated-item:hover .affiliated-name { color: var(--ink); }
+
+    .affiliated-url {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--faint);
+      text-transform: lowercase;
+    }
+
+    .affiliated-desc {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
     footer {
       padding: 2rem;
       text-align: center;
@@ -164,7 +198,6 @@
     <p class="wordmark">Access Green<br>Design Group</p>
 
     <hr class="divider">
-    <p class="projects-label">Projects</p>
 
     <div class="card-grid">
       <a class="card indicator-warm" href="consultancy.html">
@@ -177,12 +210,16 @@
         <p class="card-url">effortlesslivinghomes.com</p>
         <p class="card-desc">Accessible, sustainable residential design for everyday living.</p>
       </a>
-      <a class="card indicator-blue" href="https://studiolmr.com" target="_blank" rel="noopener">
-        <p class="card-name">Studio LMR</p>
-        <p class="card-url">studiolmr.com</p>
-        <p class="card-desc">Glass mosaics, inspired by nature.</p>
-      </a>
     </div>
+
+    <section class="affiliated">
+      <p class="affiliated-label">Affiliated business</p>
+      <a class="affiliated-item" href="https://studiolmr.com" target="_blank" rel="noopener">
+        <span class="affiliated-name">Studio LMR</span>
+        <span class="affiliated-url">studiolmr.com</span>
+        <span class="affiliated-desc">Glass mosaics, inspired by nature.</span>
+      </a>
+    </section>
   </main>
 
 

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renovation &amp; Conversions Advisory — Access Green Design Group</title>
+  <meta name="description" content="Renovation and conversion advisory — code triggers, accessibility upgrades, and feasibility for existing and repurposed buildings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:          #f5f4ef;
+      --color-bg-soft:     #ffffff;
+      --color-ink:         #1a1c18;
+      --color-ink-2:       #3a3a38;
+      --color-pencil:      #6b6e66;
+      --color-rule:        #e5e3dc;
+      --color-rule-2:      #c8cac2;
+      --color-accent:      #2d5a3d;
+      --color-accent-soft: #e4ece5;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'Jost', sans-serif;
+
+      --fs-kicker:  0.8125rem;
+      --fs-body:    1rem;
+      --fs-lede:    1.0625rem;
+      --fs-h1:      2.75rem;
+      --fs-h2:      2rem;
+      --fs-h3:      1.375rem;
+
+      --space-1: 0.5rem;
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4rem;
+
+      --ease: cubic-bezier(0.5, 0.1, 0.2, 1);
+      --radius-sm: 2px;
+      --radius-md: 4px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    html, body { min-height: 100%; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-ink-2);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── SITE HEADER ─────────────────────────────────────────────── */
+    .site-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--color-rule-2);
+      background: var(--color-bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .site-header__inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+    .site-header__back {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .site-header__wordmark {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.25rem;
+      color: var(--color-ink);
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+    .site-header__back:hover .site-header__wordmark { color: var(--color-accent); }
+    .site-header__crumb {
+      font-size: var(--fs-kicker);
+      color: var(--color-pencil);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .site-header__crumb:hover { color: var(--color-accent); }
+
+    /* ── SHELL ───────────────────────────────────────────────────── */
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-5);
+    }
+
+    /* ── PAGE INTRO ──────────────────────────────────────────────── */
+    .intro { max-width: 760px; margin-bottom: var(--space-6); }
+    .intro__kicker {
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin: 0 0 var(--space-2);
+    }
+    .intro__title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: var(--fs-h1);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-3);
+    }
+    .intro__title em { font-style: italic; color: var(--color-accent); }
+    .intro__lede {
+      font-size: var(--fs-lede);
+      margin: 0 0 var(--space-3);
+      color: var(--color-ink-2);
+    }
+    .intro__byline {
+      font-size: 0.9375rem;
+      color: var(--color-pencil);
+      margin: 0;
+    }
+
+    /* ── JUMP NAV ────────────────────────────────────────────────── */
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+      margin-bottom: var(--space-6);
+      border-top: 1px solid var(--color-rule-2);
+      border-bottom: 1px solid var(--color-rule-2);
+      padding: var(--space-2) 0;
+    }
+    .jump a {
+      font-size: 0.9375rem;
+      text-decoration: none;
+      color: var(--color-pencil);
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: color 160ms var(--ease), background 160ms var(--ease);
+    }
+    .jump a:hover { color: var(--color-ink); background: var(--color-bg-soft); }
+
+    /* ── SERVICE SECTION ─────────────────────────────────────────── */
+    .service { margin-bottom: var(--space-6); scroll-margin-top: 5rem; }
+    .service__head { max-width: 760px; margin-bottom: var(--space-4); }
+    .service__title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: var(--fs-h2);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-3);
+    }
+    .service__intro { font-size: var(--fs-lede); color: var(--color-ink-2); margin: 0; }
+
+    .service__figure {
+      margin: var(--space-4) 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-bg-soft);
+    }
+    .service__figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .service__figure figcaption {
+      font-size: 0.8125rem;
+      color: var(--color-pencil);
+      padding: 0.625rem var(--space-2);
+      background: var(--color-bg-soft);
+    }
+
+    /* two-column body within a section */
+    .service__body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-5);
+      align-items: start;
+    }
+    .block { min-width: 0; }
+    .block--full { grid-column: 1 / -1; }
+    .block__label {
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-pencil);
+      margin: 0 0 var(--space-2);
+    }
+    .block p { margin: 0 0 var(--space-2); }
+    .block p:last-child { margin-bottom: 0; }
+
+    .checklist { list-style: none; margin: 0; padding: 0; }
+    .checklist li {
+      position: relative;
+      padding: 0.375rem 0 0.375rem 1.25rem;
+      font-weight: 300;
+      color: var(--color-ink-2);
+      line-height: 1.5;
+      border-bottom: 1px solid var(--color-rule);
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.85rem;
+      width: 8px; height: 8px;
+      border: 1.5px solid var(--color-accent);
+      border-radius: 50%;
+    }
+
+    /* callout cards (Example Impact, Case Study, Outcome) */
+    .callout {
+      background: var(--color-accent-soft);
+      border-left: 3px solid var(--color-accent);
+      padding: var(--space-3);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-top: var(--space-3);
+    }
+    .callout__label {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-accent);
+      font-size: 1.0625rem;
+      display: block;
+      margin-bottom: var(--space-1);
+    }
+    .callout p { margin: 0 0 var(--space-2); }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .checklist li { border-color: rgba(45,90,61,0.18); }
+
+    .service__divider {
+      border: none;
+      border-top: 3px solid var(--color-accent);
+      margin: var(--space-6) 0 0;
+    }
+
+    /* ── EXPERIENCE STRIP ────────────────────────────────────────── */
+    .experience {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-rule-2);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .experience h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.625rem;
+      color: var(--color-ink);
+      margin: 0 0 var(--space-3);
+    }
+    .experience__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-3);
+    }
+    .experience__item {
+      font-size: 0.9375rem;
+      color: var(--color-ink-2);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .experience__item::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0.5rem;
+      width: 8px; height: 8px;
+      border: 1.5px solid var(--color-accent);
+      border-radius: 50%;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────────────── */
+    .cta {
+      padding: var(--space-4);
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-rule-2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .cta__text h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem;
+      color: var(--color-ink);
+    }
+    .cta__text p { margin: 0; color: var(--color-pencil); font-size: 0.9375rem; }
+    .cta__btn {
+      background: var(--color-accent);
+      color: #fff;
+      padding: 0.875rem 1.5rem;
+      font-family: var(--font-body);
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 160ms var(--ease);
+    }
+    .cta__btn:hover { background: #1f4a2d; }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: var(--space-5) var(--space-4) var(--space-6);
+      border-top: 1px solid var(--color-rule-2);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      font-size: 0.8125rem;
+      color: var(--color-pencil);
+    }
+    footer a { color: var(--color-pencil); text-decoration: none; }
+    footer a:hover { color: var(--color-accent); }
+
+    @media (max-width: 760px) {
+      :root { --fs-h1: 2.125rem; --fs-h2: 1.625rem; }
+      .service__body { grid-template-columns: 1fr; gap: var(--space-3); }
+      .shell { padding: var(--space-5) var(--space-3) var(--space-4); }
+      .site-header { padding: 1rem 1.5rem; }
+      .cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__back">
+        <span class="site-header__wordmark">Access Green Design Group</span>
+      </a>
+      <a href="consultancy.html" class="site-header__crumb">← Back to services</a>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- ── PAGE INTRO ────────────────────────────────────────────── -->
+    <section class="intro">
+      <p class="intro__kicker">Consulting / Advisory Expertise</p>
+      <h1 class="intro__title">Code, accessibility, and senior living — <em>aligned from day one.</em></h1>
+      <p class="intro__lede">
+        Steven H. Ruiz, AIA, NCARB provides high-level advisory services to owners,
+        developers, operators, and design teams focused on building codes,
+        accessibility, and senior living environments. As Architect of Record for
+        over 400 projects, his work integrates building codes, life safety
+        requirements, accessibility standards, and the Facilities Guidelines
+        Institute (FGI) to align design, operations, and licensing.
+      </p>
+    </section>
+    <section class="service" id="reno">
+      <div class="service__head">
+        <h2 class="service__title">Renovation, Repositioning, &amp; Conversions</h2>
+        <p class="service__intro">
+          Advisory focused on the renovation, repositioning, and conversion of
+          existing buildings — aligning code strategy, accessibility, and development
+          goals to maximize value and feasibility. This includes the adaptive reuse of
+          office and underutilized residential properties into multi-family and senior
+          living communities, where feasibility is largely driven by construction type,
+          building configuration, and applicable code pathways.
+        </p>
+      </div>
+
+      <figure class="service__figure">
+        <img src="consultancy/images/renovations-Virginian_58-800w.webp"
+             alt="Renovated lobby with a grand staircase and herringbone floor"
+             width="800" height="450" decoding="async" loading="lazy">
+        <figcaption>Adaptive reuse &amp; repositioning — using IEBC provisions to limit upgrades while maintaining compliance and safety.</figcaption>
+      </figure>
+
+      <div class="service__body">
+        <div class="block">
+          <p class="block__label">Where Value is Delivered</p>
+          <ul class="checklist">
+            <li>Identification during due diligence of viable conversion strategies based on existing conditions</li>
+            <li>Alignment of target use (multi-family or senior living) with existing construction type</li>
+            <li>Early evaluation of code constraints versus development potential</li>
+            <li>Reduction of unnecessary upgrades through strategic use of the Existing Building Code (IEBC)</li>
+            <li>Support for cost-effective repositioning and phased redevelopment</li>
+          </ul>
+        </div>
+        <div class="block">
+          <p class="block__label">Existing Building Code (IEBC) Strategy</p>
+          <ul class="checklist">
+            <li>Determination of Alteration level (Level 1, Level 2, Level 3)</li>
+            <li>Evaluation of work area thresholds and triggers</li>
+            <li>Application of compliance methods — Prescriptive, Work Area, and Performance</li>
+            <li>Strategic use of IEBC provisions to maintain existing conditions where permitted and avoid triggering full-building compliance unnecessarily — significantly reducing construction cost while maintaining compliance and safety</li>
+          </ul>
+        </div>
+
+        <div class="block block--full">
+          <p class="block__label">Conversion Strategy: Multi-Family &amp; Senior Living</p>
+          <p>
+            Converting existing buildings — particularly office and commercial
+            structures — requires careful alignment of existing construction type,
+            structural system and grid, floor-plate depth and unit-layout efficiency,
+            window locations and access to natural light, and egress, fire protection,
+            and life safety systems. These factors determine whether a building is best
+            suited for multi-family residential (R-2) or senior living (I-1, I-2, or
+            R-2). The selected use then determines the level of required upgrades for
+            fire-resistance and life safety, accessibility compliance, and mechanical
+            and infrastructure systems.
+          </p>
+          <div class="callout">
+            <span class="callout__label">Added complexity for senior living</span>
+            <p>
+              Conversion to senior living environments introduces additional
+              complexity, including state-specific licensing requirements (Assisted
+              Living, Memory Care), enhanced life safety strategies (IBC and NFPA 101),
+              and additional accessibility requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="service__divider">
+    </section>
+
+    <!-- ── EXPERIENCE ────────────────────────────────────────────── -->
+    <section class="experience" id="experience">
+      <h2>Experience</h2>
+      <div class="experience__grid">
+        <div class="experience__item">Licensed in 25+ states (some may require re-authorization)</div>
+        <div class="experience__item">Architect of Record for 400+ projects nationwide and in Canada</div>
+        <div class="experience__item">Over 40 years specializing in building codes and senior living environments</div>
+        <div class="experience__item">Advisor on projects throughout the U.S. and internationally</div>
+        <div class="experience__item">Recognized resource for developers, operators, architects, and code officials</div>
+      </div>
+    </section>
+
+    <!-- ── CTA ───────────────────────────────────────────────────── -->
+    <div class="cta">
+      <div class="cta__text">
+        <h2>Get in touch</h2>
+        <p>To discuss a project or learn more about these services, contact Access Green Design Group.</p>
+      </div>
+      <a class="cta__btn" href="mailto:steve@accessgreendesigngroup.com">Send an email →</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Access Green Design Group, PLLC</span>
+    <span><a href="https://accessgreendesigngroup.com">AccessGreenDesignGroup.com</a> · <a href="mailto:steve@accessgreendesigngroup.com">steve@accessgreendesigngroup.com</a></span>
+  </footer>
+
+</body>
+</html>

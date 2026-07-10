@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>A Day Under the Heat Dome — Access Green Design Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --color-bg:          #f5f4ef;
+      --color-bg-soft:     #ffffff;
+      --color-ink:         #1a1c18;
+      --color-ink-2:       #3a3a38;
+      --color-pencil:      #6b6e66;
+      --color-rule:        #e5e3dc;
+      --color-rule-2:      #c8cac2;
+      --color-accent:      #2d5a3d;
+      --color-accent-soft: #e4ece5;
+      --color-rust:        #a84b2f;
+      --color-rust-soft:   #f8ede8;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'Jost', sans-serif;
+
+      --fs-kicker: 0.8125rem;
+      --fs-h1:     3rem;
+      --fs-h2:     1.875rem;
+
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4rem;
+    }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-ink-2);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── FEATURE FLAG GATE (agdg-mode pilot) ─────────────────────── */
+    .flag-gated { display: none; }
+    .flag-fallback { display: block; }
+    html.test-mode .flag-gated { display: block; }
+    html.test-mode .flag-fallback { display: none; }
+
+    .fallback-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .fallback-shell .wordmark {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.5rem;
+      color: var(--color-ink);
+      margin-bottom: 1.25rem;
+    }
+    .fallback-shell p { color: var(--color-pencil); margin-bottom: 1.5rem; font-size: 1rem; }
+    .fallback-shell a { color: var(--color-accent); text-decoration: none; font-weight: 400; }
+    .fallback-shell a:hover { text-decoration: underline; }
+
+    /* ── SITE HEADER ─────────────────────────────────────────────── */
+    .site-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--color-rule-2);
+    }
+    .site-header__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .site-header__back { text-decoration: none; }
+    .site-header__wordmark {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 1.25rem;
+      color: var(--color-ink);
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease;
+    }
+    .site-header__back:hover .site-header__wordmark { color: var(--color-accent); }
+    .site-header__crumb { font-size: 0.875rem; color: var(--color-pencil); text-decoration: none; }
+    .site-header__crumb:hover { color: var(--color-accent); }
+
+    /* ── SHELL ───────────────────────────────────────────────────── */
+    .shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-5);
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .hero { margin-bottom: var(--space-6); }
+    .hero__kicker {
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-2);
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: var(--fs-h1);
+      line-height: 1.06;
+      color: var(--color-ink);
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-3);
+    }
+    .hero__title em { font-style: italic; }
+    .hero__lede { font-size: 1.1875rem; }
+    .hero__meta {
+      margin-top: var(--space-3);
+      font-size: 0.875rem;
+      color: var(--color-pencil);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── TIMELINE ────────────────────────────────────────────────── */
+    .chapter {
+      position: relative;
+      padding-left: var(--space-5);
+      border-left: 1px solid var(--color-rule-2);
+      margin-left: 0.4rem;
+      padding-bottom: var(--space-6);
+    }
+    .chapter:last-of-type { padding-bottom: var(--space-5); }
+    .chapter::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 0.55rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      border: 3px solid var(--color-bg);
+    }
+    .chapter__time {
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-pencil);
+      margin-bottom: 0.5rem;
+    }
+    .chapter__air {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 3.25rem;
+      line-height: 1;
+      color: var(--color-ink);
+      margin-bottom: 0.35rem;
+    }
+    .chapter__air sup { font-size: 1.5rem; }
+    .chapter__air-label {
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-pencil);
+      margin-bottom: var(--space-3);
+    }
+    .chapter p + p { margin-top: 0.85rem; }
+
+    .readings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: var(--space-3) 0 0;
+    }
+    .chip {
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-rule-2);
+      border-radius: 4px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.875rem;
+      color: var(--color-ink-2);
+    }
+    .chip strong {
+      font-weight: 500;
+      color: var(--color-ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .chip--hot {
+      background: var(--color-rust-soft);
+      border-color: #e3c4b5;
+    }
+    .chip--hot strong { color: var(--color-rust); }
+
+    /* ── PULL QUOTE / HAZARD ─────────────────────────────────────── */
+    .pull {
+      margin: var(--space-4) 0 0;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-rust-soft);
+      border-left: 3px solid var(--color-rust);
+      border-radius: 0 4px 4px 0;
+    }
+    .pull__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-rust);
+      margin-bottom: 0.5rem;
+    }
+    .pull p.pull__figure {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 3.5rem;
+      line-height: 1;
+      color: var(--color-rust);
+      margin-bottom: 0.5rem;
+    }
+    .pull__figure sup { font-size: 1.5rem; }
+    .pull p { font-size: 1rem; }
+
+    /* ── TAKEAWAY ────────────────────────────────────────────────── */
+    .takeaway {
+      margin: 0 0 var(--space-5);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-rule-2);
+    }
+    .takeaway__kicker {
+      font-size: var(--fs-kicker);
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-2);
+    }
+    .takeaway h2 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: var(--fs-h2);
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: var(--space-3);
+    }
+    .takeaway h2 em { font-style: italic; }
+    .takeaway p + p { margin-top: 0.85rem; }
+    .takeaway ul {
+      list-style: none;
+      margin-top: var(--space-3);
+    }
+    .takeaway li {
+      padding: 0.4rem 0 0.4rem 1.5rem;
+      position: relative;
+    }
+    .takeaway li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent);
+    }
+
+    /* ── CTA + FOOTER ────────────────────────────────────────────── */
+    .cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      background: var(--color-accent-soft);
+      border-radius: 4px;
+      padding: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .cta h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.625rem;
+      color: var(--color-ink);
+      margin-bottom: 0.25rem;
+    }
+    .cta p { font-size: 1rem; }
+    .cta__btn {
+      display: inline-block;
+      background: var(--color-accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s ease;
+    }
+    .cta__btn:hover { opacity: 0.88; }
+
+    footer {
+      padding: var(--space-4) var(--space-4) var(--space-5);
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--color-pencil);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    footer a { color: var(--color-pencil); text-decoration: none; }
+    footer a:hover { color: var(--color-accent); }
+
+    @media (max-width: 760px) {
+      :root { --fs-h1: 2.25rem; --fs-h2: 1.5rem; }
+      .shell { padding: var(--space-5) var(--space-3); }
+      .site-header { padding: 1rem 1.5rem; }
+      .chapter { padding-left: var(--space-4); }
+      .cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+  <script>
+    (function() {
+      var params = new URLSearchParams(location.search);
+      if (params.get('mode') === 'test') sessionStorage.setItem('agdg-mode', 'test');
+      if (params.get('mode') === 'live') sessionStorage.removeItem('agdg-mode');
+      if (sessionStorage.getItem('agdg-mode') === 'test') document.documentElement.classList.add('test-mode');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Shown to general visitors: flag off -->
+  <div class="flag-fallback">
+    <main class="fallback-shell">
+      <p class="wordmark">Access Green<br>Design Group</p>
+      <p>This page isn&rsquo;t available.</p>
+      <a href="index.html">&larr; Return home</a>
+    </main>
+  </div>
+
+  <!-- Shown only in test mode (?mode=test) -->
+  <div class="flag-gated">
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="site-header__back">
+          <span class="site-header__wordmark">Access Green Design Group</span>
+        </a>
+        <a href="consultancy.html" class="site-header__crumb">&larr; Back to services</a>
+      </div>
+    </header>
+
+    <main class="shell">
+
+      <section class="hero">
+        <p class="hero__kicker">Field Notes &middot; July 3, 2026</p>
+        <h1 class="hero__title">A day under <em>the heat dome.</em></h1>
+        <p class="hero__lede">
+          When a heat dome settled over the region last week, we spent a day with an infrared
+          thermometer at a single-family property in Leewood Estates — measuring the same
+          surfaces at morning, late afternoon, and after dark. The air told one story.
+          The ground told another.
+        </p>
+        <p class="hero__meta">Handheld infrared thermometer &middot; Tempest weather station &middot; indoor wireless sensors</p>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__time">Morning &middot; ~9:30 a.m.</p>
+        <p class="chapter__air">91<sup>&deg;F</sup></p>
+        <p class="chapter__air-label">Ambient air</p>
+        <p>
+          By mid-morning the air is already at 91&deg;F, and every surface on the property is
+          quietly banking heat. The differences are still modest — asphalt at 98&deg;, concrete
+          pavers around 103&deg;, siding at 97&deg;, planting beds near the air temperature —
+          but the pattern is set: whatever the sun touches is warmer than the air around it.
+        </p>
+        <div class="readings" aria-label="Morning readings">
+          <span class="chip">Asphalt <strong>98&deg;</strong></span>
+          <span class="chip">Pavers <strong>103&deg;</strong></span>
+          <span class="chip">Siding <strong>97&deg;</strong></span>
+          <span class="chip">Planting bed <strong>92&deg;</strong></span>
+          <span class="chip">Indoors <strong>82&deg;</strong></span>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__time">Late afternoon &middot; ~4:00 p.m.</p>
+        <p class="chapter__air">95<sup>&deg;F</sup></p>
+        <p class="chapter__air-label">Ambient air</p>
+        <p>
+          The air has climbed just four degrees. The hard surfaces have not been so restrained.
+          The asphalt driveway now reads roughly 146&deg;F — about 50 degrees hotter than the
+          air above it. Concrete pavers hold near 128&deg;. Even the landscaped planting beds,
+          the coolest ground on the property, have picked up twenty degrees on the air.
+        </p>
+        <p>
+          This is the Urban Heat Island Effect in miniature: the sun delivers the same energy
+          everywhere, but pavement absorbs and stores it while vegetation sheds it.
+        </p>
+        <div class="readings" aria-label="Afternoon readings">
+          <span class="chip chip--hot">Asphalt <strong>146&deg;</strong></span>
+          <span class="chip chip--hot">Pavers <strong>128&deg;</strong></span>
+          <span class="chip">Planting bed <strong>115&deg;</strong></span>
+          <span class="chip">Siding <strong>104&deg;</strong></span>
+        </div>
+        <div class="pull">
+          <p class="pull__label"><span aria-hidden="true">&#9650;</span> Burn hazard</p>
+          <p class="pull__figure">146<sup>&deg;F</sup></p>
+          <p>
+            Surfaces at this temperature present a significant burn hazard for people, and are
+            especially dangerous for pets walking on paved surfaces.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter">
+        <p class="chapter__time">After dark &middot; ~9:00 p.m.</p>
+        <p class="chapter__air">86<sup>&deg;F</sup></p>
+        <p class="chapter__air-label">Ambient air</p>
+        <p>
+          Hours after sunset, the planted ground has already let its heat go — the beds read
+          85&deg;, at or below the air temperature. The pavement has not. Asphalt still holds
+          around 103&deg;F, radiating the afternoon back into the night. This stored heat is why
+          paved neighborhoods stay hot long after the sun is gone, and why nights bring less
+          relief with every heat event.
+        </p>
+        <div class="readings" aria-label="Evening readings">
+          <span class="chip chip--hot">Asphalt <strong>103&deg;</strong></span>
+          <span class="chip">Pavers <strong>97&deg;</strong></span>
+          <span class="chip">Siding <strong>92&deg;</strong></span>
+          <span class="chip">Planting bed <strong>85&deg;</strong></span>
+        </div>
+      </section>
+
+      <section class="takeaway">
+        <p class="takeaway__kicker">What this means for design</p>
+        <h2>The site plan is a <em>thermal instrument.</em></h2>
+        <p>
+          One day, one thermometer, one property — and a clear result: material selection,
+          shade, and vegetation determined a 60-degree spread in surface temperature under
+          identical conditions. As extreme heat events become more frequent, these are
+          first-order design decisions, not landscaping afterthoughts.
+        </p>
+        <p>
+          For senior living and multi-family communities — where residents may be older, less
+          mobile, or walking pets on paved paths — heat-resilient site design is a matter of
+          safety and licensing-era operational planning, not just comfort.
+        </p>
+        <ul>
+          <li>Favor planted ground, shade structures, and high-albedo or permeable paving where people and pets actually walk</li>
+          <li>Position outdoor amenity spaces to be usable in the afternoon, not just on the rendering</li>
+          <li>Treat surface temperature as a due-diligence item alongside code, accessibility, and licensing strategy</li>
+        </ul>
+      </section>
+
+      <div class="cta">
+        <div class="cta__text">
+          <h2>Planning for a hotter site?</h2>
+          <p>Talk to us about heat-resilient site planning, materials, and code strategy.</p>
+        </div>
+        <a class="cta__btn" href="mailto:steve@accessgreendesigngroup.com">Send an email &rarr;</a>
+      </div>
+
+    </main>
+
+    <footer>
+      <span>Access Green Design Group, PLLC</span>
+      <span><a href="https://accessgreendesigngroup.com">AccessGreenDesignGroup.com</a> &middot; <a href="mailto:steve@accessgreendesigngroup.com">steve@accessgreendesigngroup.com</a></span>
+    </footer>
+
+  </div>
+
+</body>
+</html>

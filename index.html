@@ -186,6 +186,22 @@
     .flag-test { display: none; }
     body.test-mode .flag-test { display: block; }
 
+    .draft-previews {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--faint, #c8cac2);
+    }
+    .draft-previews .affiliated-label { margin-bottom: 0.75rem; }
+    .draft-previews a {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.25rem 0;
+      transition: color 0.2s ease;
+    }
+    .draft-previews a:hover { color: var(--ink); }
+
     @media (max-width: 480px) {
       .card-grid { grid-template-columns: 1fr; }
       main { padding: 3rem 1.5rem; }
@@ -219,6 +235,12 @@
         <span class="affiliated-url">studiolmr.com</span>
         <span class="affiliated-desc">Glass mosaics, inspired by nature.</span>
       </a>
+    </section>
+
+    <section class="flag-test draft-previews">
+      <p class="affiliated-label">Draft previews — test mode only</p>
+      <a href="heat-study-data.html">Heat dome field study — data presentation →</a>
+      <a href="heat-study-story.html">Heat dome field study — narrative presentation →</a>
     </section>
   </main>
 
